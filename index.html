@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+      author="utami"
+    />
+    <title>FLAPPY ADVENTURE</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="menuScreen">
+      <div class="menu-container">
+        <h1>FLAPPY ADVENTURE</h1>
+
+        <div id="authSection">
+          <p id="authTitle">Masuk untuk melanjutkan:</p>
+          <input
+            type="text"
+            id="usernameInput"
+            placeholder="Nama Pengguna (Daftar)"
+            maxlength="15"
+            class="hidden-auth-input"
+          />
+          <input type="email" id="emailInput" placeholder="Email" />
+          <input type="password" id="passwordInput" placeholder="Password" />
+          <p id="authError" class="message message-error hidden"></p>
+
+          <div class="button-group auth-group">
+            <button id="loginButton" class="active-auth">MASUK</button>
+            <button id="registerButton" class="secondaryAuthButton">
+              DAFTAR
+            </button>
+          </div>
+          <button id="submitAuthButton" class="mainAuthButton">MASUK</button>
+        </div>
+
+        <div id="gameMenuSection" class="hidden">
+          <p id="welcomeMessage">Selamat Datang!</p>
+          <p>Pilih Visual Latar Belakang Anda</p>
+          <p>Tekan SPACE untuk terbang</p>
+
+          <div class="seasonSelection">
+            <div
+              class="seasonCard selected"
+              id="springCard"
+              data-season="spring"
+            >
+              <div class="season-label">Spring</div>
+            </div>
+            <div class="seasonCard" id="autumnCard" data-season="autumn">
+              <div class="season-label">Autumn</div>
+            </div>
+            <div class="seasonCard" id="winterCard" data-season="winter">
+              <div class="season-label">Winter</div>
+            </div>
+          </div>
+
+          <button id="startButton">MULAI PETUALANGAN</button>
+          <button id="leaderboardButton" class="menuButton">
+            <span class="star-icon">★</span> LEADERBOARD
+            <span class="star-icon">★</span>
+          </button>
+          <button id="logoutButton" class="menuButton secondaryAuthButton">
+            LOGOUT
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="leaderboardScreen" class="hidden">
+      <div class="menu-container">
+        <h2>LEADERBOARD SKOR TERTINGGI</h2>
+        <table id="leaderboardTable">
+          <thead>
+            <tr>
+              <th>Peringkat</th>
+              <th>Nama</th>
+              <th>Skor</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <button class="menuButton" id="backToMenuBtn1">KEMBALI KE MENU</button>
+      </div>
+    </div>
+
+    <div id="gameScreen" class="hidden">
+      <canvas id="gameCanvas"></canvas>
+
+      <div id="gameOver" class="hidden">
+        <div class="game-over-box">
+          <h2>GAME OVER</h2>
+          <p class="message">Tabrakan terdeteksi!</p>
+          <p id="finalScore"></p>
+          <p
+            id="highScoreMessage"
+            class="message high-score-message hidden"
+          ></p>
+          <div class="button-group">
+            <button class="gameOverButton" id="restartBtn">MAINKAN LAGI</button>
+            <button class="gameOverButton" id="menuBtn">MENU UTAMA</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <audio id="bgMusic" src="game_music.mp3" loop></audio>
+    <audio id="sfxGameOver" src="game_over.mp3"></audio>
+
+    <script src="game.js"></script>
+  </body>
+</html>

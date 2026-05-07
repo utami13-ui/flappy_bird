@@ -1,0 +1,359 @@
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700;800&display=swap");
+
+:root {
+  --primary-accent: #ff6f00;
+  --secondary-accent: #00bcd4;
+  --background-light: #f5f5f5;
+  --text-dark: #2c3e50;
+  --error-red: #e74c3c;
+  --button-shadow: #2c3e50;
+  --button-hover: #ff8c00;
+  --bg-gradient-start: #81ecec;
+  --bg-gradient-end: #dfe6e9;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Fredoka", sans-serif;
+}
+
+body {
+  background: linear-gradient(
+    to bottom right,
+    var(--bg-gradient-start),
+    var(--bg-gradient-end)
+  );
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  color: var(--text-dark);
+}
+
+/* Kunci agar elemen hilang sepenuhnya */
+.hidden {
+  display: none !important;
+}
+
+#menuScreen,
+#leaderboardScreen {
+  width: 100%;
+  height: 100vh;
+  display: flex; /* Menggunakan flex untuk centering */
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  z-index: 10;
+}
+
+.menu-container {
+  text-align: center;
+  background: var(--background-light);
+  padding: 45px 70px;
+  border-radius: 25px;
+  box-shadow: 0 15px 0 0 var(--button-shadow), 0 30px 60px rgba(0, 0, 0, 0.25);
+  border: 5px solid var(--button-shadow);
+  max-width: 90%;
+  width: 600px;
+}
+
+.menu-container h1 {
+  font-size: 64px;
+  font-weight: 900;
+  color: var(--primary-accent);
+  -webkit-text-stroke: 3px var(--text-dark);
+  paint-order: stroke fill;
+  text-shadow: 6px 6px 0 var(--button-shadow);
+  margin-bottom: 20px;
+  line-height: 1;
+}
+
+.menu-container p {
+  font-size: 19px;
+  margin-bottom: 15px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+#authSection {
+  padding: 10px 0 0;
+}
+
+#authSection input {
+  padding: 15px;
+  font-size: 18px;
+  border: 3px solid var(--text-dark);
+  border-radius: 10px;
+  width: 100%;
+  margin-bottom: 15px;
+  text-align: center;
+  font-weight: 700;
+  transition: all 0.2s;
+  background: #ecf0f1;
+}
+
+#authSection input:focus {
+  outline: none;
+  border-color: var(--secondary-accent);
+  box-shadow: 0 0 10px rgba(0, 188, 212, 0.5);
+}
+
+.auth-group {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.auth-group button {
+  padding: 12px 25px;
+  font-size: 17px;
+  flex-grow: 1;
+  border-radius: 15px;
+  cursor: pointer;
+  border: 3px solid var(--text-dark);
+  box-shadow: 0 5px 0 var(--button-shadow);
+  transition: all 0.1s;
+  font-weight: 700;
+}
+
+.auth-group button:active {
+  transform: translateY(5px);
+  box-shadow: 0 0 0 var(--button-shadow);
+}
+
+.auth-group button.active-auth {
+  background: var(--secondary-accent);
+  color: white;
+  box-shadow: 0 5px 0 #1b5e20;
+  border-color: var(--text-dark);
+}
+
+.auth-group button.secondaryAuthButton {
+  background: #95a5a6;
+  color: white;
+  box-shadow: 0 5px 0 #7f8c8d;
+}
+
+.mainAuthButton {
+  padding: 18px 40px;
+  font-size: 22px;
+  font-weight: 800;
+  text-transform: uppercase;
+  background: var(--primary-accent);
+  color: #fff;
+  border: 4px solid var(--text-dark);
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.1s;
+  box-shadow: 0 8px 0 var(--button-shadow);
+  text-shadow: 2px 2px 0 var(--button-shadow);
+  width: 100%;
+  margin-top: 5px;
+}
+
+.mainAuthButton:active {
+  transform: translateY(8px);
+  box-shadow: 0 0 0 var(--button-shadow);
+}
+
+.message {
+  font-size: 16px;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.seasonSelection {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin: 30px 0;
+}
+
+.seasonCard {
+  width: 120px;
+  padding: 15px 10px;
+  text-align: center;
+  background: #ecf0f1;
+  border-radius: 15px;
+  border: 3px solid var(--text-dark);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 5px 0 var(--button-shadow);
+}
+
+.seasonCard:hover:not(.selected) {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 0 var(--button-shadow);
+  border-color: var(--secondary-accent);
+}
+
+.seasonCard.selected {
+  background: #ffeaa7;
+  border-color: var(--primary-accent);
+  transform: translateY(5px);
+  box-shadow: 0 0 0 var(--button-shadow);
+}
+
+.season-label {
+  font-size: 16px;
+  color: var(--text-dark);
+  font-weight: 700;
+}
+
+#startButton,
+.gameOverButton,
+.menuButton {
+  padding: 18px 40px;
+  font-size: 22px;
+  font-weight: 800;
+  text-transform: uppercase;
+  background: var(--primary-accent);
+  color: #fff;
+  border: 4px solid var(--text-dark);
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.1s;
+  box-shadow: 0 8px 0 var(--button-shadow);
+  text-shadow: 2px 2px 0 var(--button-shadow);
+  display: block;
+  width: 100%;
+  margin: 15px auto 0;
+}
+
+#startButton:active,
+.gameOverButton:active,
+.menuButton:active {
+  transform: translateY(8px);
+  box-shadow: 0 0 0 var(--button-shadow);
+}
+
+#leaderboardButton {
+  background: #2ecc71;
+  padding: 15px 40px;
+  font-size: 19px;
+}
+
+#logoutButton {
+  background: #e74c3c;
+  padding: 12px 40px;
+  font-size: 17px;
+  margin-top: 15px;
+}
+
+.star-icon {
+  font-size: 1.1em;
+  color: #f1c40f;
+  text-shadow: 1px 1px 0 var(--text-dark);
+}
+
+/* ... (Bagian CSS yang lain tidak berubah) ... */
+
+/* --- PERBAIKAN GAME OVER SCREEN --- */
+
+#gameScreen {
+  /* ... (tetap sama) ... */
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+}
+
+#gameOver {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.75);
+  /* KUNCI PERBAIKAN: Gunakan flex untuk centering penuh */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  backdrop-filter: blur(5px);
+}
+
+.game-over-box {
+  /* MENGGUNAKAN STYLE DARI .menu-container agar ukurannya seragam */
+  text-align: center;
+  background: var(--background-light);
+  padding: 45px 70px; /* Padding sama dengan menu */
+  border-radius: 25px; /* Border radius sama dengan menu */
+  box-shadow: 0 15px 0 0 var(--button-shadow), 0 30px 60px rgba(0, 0, 0, 0.25);
+  border: 5px solid var(--button-shadow);
+  max-width: 90%;
+  width: 600px; /* Lebar sama dengan menu */
+}
+
+.game-over-box h2 {
+  font-size: 52px;
+  font-weight: 900;
+  color: var(--error-red);
+  -webkit-text-stroke: 2px var(--text-dark);
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 var(--text-dark);
+  margin-bottom: 10px;
+}
+
+.gameOverButton {
+  /* Menggunakan style tombol yang sama */
+  padding: 18px 40px;
+  font-size: 22px;
+  font-weight: 800;
+  text-transform: uppercase;
+  background: var(--primary-accent);
+  color: #fff;
+  border: 4px solid var(--text-dark);
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.1s;
+  box-shadow: 0 8px 0 var(--button-shadow);
+  text-shadow: 2px 2px 0 var(--button-shadow);
+  display: block;
+  width: 100%;
+  margin: 15px auto 0;
+}
+/* ... (Sisa CSS di bawah ini tidak berubah) ... */
+
+#leaderboardScreen h2 {
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--secondary-accent);
+  -webkit-text-stroke: 2px var(--text-dark);
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 var(--text-dark);
+  margin-bottom: 30px;
+}
+
+#leaderboardTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#leaderboardTable th,
+#leaderboardTable td {
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+#leaderboardTable th {
+  background-color: var(--secondary-accent);
+  color: white;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+#leaderboardTable tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
